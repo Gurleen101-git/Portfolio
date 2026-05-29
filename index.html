@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurleen Kaur | Portfolio</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --primary: #00f2ff; /* Cyan Neon */
+            --secondary: #7000ff; /* Purple Neon */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND GRID ANIMATION --- */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            perspective: 500px;
+            transform-style: preserve-3d;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .glitch-text {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            position: relative;
+            letter-spacing: 2px;
+        }
+
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 var(--secondary);
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 1px 0 var(--primary);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        .subtitle {
+            font-family: var(--font-mono);
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+
+        .hero-btn {
+            margin-top: 40px;
+            padding: 12px 30px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .hero-btn:hover {
+            background: var(--primary);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* --- GENERAL SECTIONS --- */
+        section {
+            padding: 80px 10%;
+            min-height: 80vh;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            border-left: 5px solid var(--primary);
+            padding-left: 20px;
+            text-transform: uppercase;
+        }
+
+        /* --- CARDS (Glassmorphism) --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.2);
+        }
+
+        .card h3 {
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-family: var(--font-mono);
+        }
+
+        /* --- TIMELINE GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            padding: 10px 20px;
+            border: 1px solid var(--secondary);
+            color: var(--text-main);
+            border-radius: 50px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            background: rgba(112, 0, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 0 15px var(--secondary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: #050505;
+        }
+
+        .contact-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--primary);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 10px, 0); }
+            20% { clip: rect(60px, 9999px, 80px, 0); }
+            40% { clip: rect(30px, 9999px, 10px, 0); }
+            60% { clip: rect(80px, 9999px, 50px, 0); }
+            80% { clip: rect(10px, 9999px, 40px, 0); }
+            100% { clip: rect(50px, 9999px, 30px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(10px, 9999px, 90px, 0); }
+            20% { clip: rect(80px, 9999px, 10px, 0); }
+            40% { clip: rect(20px, 9999px, 60px, 0); }
+            60% { clip: rect(90px, 9999px, 30px, 0); }
+            80% { clip: rect(50px, 9999px, 20px, 0); }
+            100% { clip: rect(10px, 9999px, 70px, 0); }
+        }
+
+        /* Scroll Reveal Class */
+        .hidden {
+    opacity: 1;
+    transform: translateY(0);
+    transition: 1s all ease;
+}
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">GURLEEN</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <h1 class="glitch-text" data-text="GURLEEN KAUR">GURLEEN KAUR</h1>
+        <p class="subtitle">Web Developer | Python | SQL | Backend | Tech Enthusiast Student</p>
+        <a href="#education" class="hero-btn">Explore Profile</a>
+    </section>
+
+    <!-- ABOUT & EDUCATION -->
+    <section id="education">
+        <h2 class="section-title hidden">Academic Profile</h2>
+        <div class="grid-container">
+            
+            <!-- Current Degree -->
+            <div class="card hidden">
+                <h3>Bachelors Degree (2026)</h3>
+                <p class="highlight">Guru Nanak Dev University (GNDU)</p>
+                <p><br>Expected Graduation: May 2026</p>
+                <p>Status: <span style="color:#0f0">Completed Final Year</span></p>
+                <p>Performance: <span style="color:var(--primary); font-weight:bold;">Tech Learner</span></p>
+                <p style="margin-top:10px; font-size:0.8rem; color:#ccc;">*5 Semesters completed with excellent marks. 6th Sem result pending.</p>
+            </div>
+
+            <!-- 12th -->
+            <div class="card hidden">
+                <h3>12th Grade (Senior Secondary)</h3>
+                <p class="highlight">State Board</p>
+                <p><br>Completed with <span style="color:var(--primary);">Merit 94%</span>.</p>
+                <p>Focus: Commerce</p>
+            </div>
+
+            <!-- 10th -->
+            <div class="card hidden">
+                <h3>10th Grade (Secondary)</h3>
+                <p class="highlight">State Board</p>
+                <p><br>Completed with <span style="color:var(--primary);">Merit</span>.</p>
+                <p>Foundations of Technical Studies</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2 class="section-title hidden">Tech Stack</h2>
+        <div class="grid-container hidden">
+            <div>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Current technological proficiency:</p>
+                <div class="skills-container">
+                    <div class="skill-tag">HTML5</div>
+                    <div class="skill-tag">CSS3</div>
+                    <div class="skill-tag">Web Design</div>
+                    <div class="skill-tag">Responsive Design</div>
+                    <div class="skill-tag">Python And MySql</div>
+                </div>
+                <br>
+                <p style="color:var(--text-muted); margin-top:20px; font-size:0.9rem;">
+                    <i>Note: Actively learning JavaScript and Backend technologies to complete full stack capabilities.</i>
+                </p>
+            </div>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <p style="color: var(--text-muted);">
+        Contact:
+        <a href="mailto:yourmail@gmail.com" class="contact-link">
+            gurleenkpt42@gmail.com
+        </a>
+    </p>
+
+    <br>
+
+    <a href="#home" class="contact-link">↑ Back to Top</a>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+    const hiddenElements = document.querySelectorAll('.hidden');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
+        });
+    });
+
+    hiddenElements.forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
